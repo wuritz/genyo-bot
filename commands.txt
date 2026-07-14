@@ -1,0 +1,2 @@
+bot start:          node --env-file=.env node.js
+command register:   node --env-file=.env deploy-commands.js
