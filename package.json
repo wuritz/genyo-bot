@@ -1,0 +1,19 @@
+{
+  "name": "genyo-bot",
+  "version": "1.0.0",
+  "description": "A Discord bot for Genyo Addon and it's server, an addon for Meteor Client.",
+  "license": "GPL-3.0",
+  "author": "wuritz",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "discord.js": "^14.26.5"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.7.0"
+  }
+}
