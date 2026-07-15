@@ -9,6 +9,7 @@ version = "1.0.0"
 
 val jdaVersion = "6.5.0" //
 val dotenv_version = "3.0.0"
+val logback_version = "1.5.13"
 
 repositories {
     mavenCentral()
@@ -16,6 +17,7 @@ repositories {
 
 dependencies {
     implementation("net.dv8tion:JDA:$jdaVersion")
+    implementation("ch.qos.logback:logback-classic:${logback_version}")
     implementation("io.github.cdimascio:dotenv-java:${dotenv_version}")
 }
 
