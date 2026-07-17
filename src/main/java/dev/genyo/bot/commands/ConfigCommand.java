@@ -1,0 +1,30 @@
+package dev.genyo.bot.commands;
+
+import dev.genyo.bot.Main;
+import net.dv8tion.jda.api.entities.channel.concrete.TextChannel;
+import net.dv8tion.jda.api.events.interaction.command.SlashCommandInteractionEvent;
+
+public class ConfigCommand {
+
+    public static void runConfigCommand(SlashCommandInteractionEvent event) {
+        if (event.getOption("broadcast_channel") == null) return;
+
+        TextChannel textChannel = event.getOption("broadcast_channel").getAsChannel().asTextChannel();
+
+        if (textChannel == null) {
+            event.getHook().sendMessage("Couldn't get the provided channel.").queue();
+            return;
+        }
+
+        if (Main.CONFIG.getChannel().getId().equals(textChannel.getId())) {
+            event.getHook().sendMessage("The provided text channel is already the selected channel!").queue();
+            return;
+        }
+
+        Main.CONFIG.setChannel(textChannel);
+
+        event.getHook().sendMessage("Channel has been modified! The new channel is " + textChannel.getName()).queue();
+        textChannel.sendMessage("asd").queue();
+    }
+
+}

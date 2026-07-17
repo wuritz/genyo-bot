@@ -1,32 +1,21 @@
 package dev.genyo.bot.commands;
 
 import dev.genyo.bot.Main;
-import dev.genyo.bot.abstracts.Command;
-import dev.genyo.bot.commands.utility.ConfigJoin;
-
-import java.util.ArrayList;
-import java.util.List;
+import net.dv8tion.jda.api.interactions.commands.OptionType;
+import net.dv8tion.jda.api.interactions.commands.build.Commands;
 
 public class CommandsManager {
 
-    public final List<Command> commands = new ArrayList<>();
+    public static void registerCommands() {
+        Main.GENYO_GUILD.updateCommands().addCommands(
+                Commands.slash("help", "Displays every info there is to know."),
+                Commands.slash("status", "Check if the automatic version broadcast is toggled."),
+                Commands.slash("config", "Change the bot's config.")
+                    .addOption(OptionType.CHANNEL, "broadcast_channel", "Set the broadcast channel for new releases."),
+                Commands.slash("toggle", "Toggle the automatic release broadcast.")
+        ).queue();
 
-    public void init() {
-        addCommands();
-
-        registerCommands();
-
-        Main.INSTANCE.GLOBAL_API.addEventListener(commands);
-    }
-
-    private void addCommands() {
-        commands.add(new ConfigJoin());
-    }
-
-    private void registerCommands() {
-        for (Command command : commands) {
-            command.registerCommand();
-        }
+        Main.LOG.info("Commands have been registered!");
     }
 
 }

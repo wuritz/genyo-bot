@@ -1,17 +1,48 @@
 package dev.genyo.bot;
 
+import dev.genyo.bot.commands.CommandsManager;
+import dev.genyo.bot.core.Config;
 import io.github.cdimascio.dotenv.Dotenv;
+import net.dv8tion.jda.api.JDA;
+import net.dv8tion.jda.api.JDABuilder;
+import net.dv8tion.jda.api.entities.Guild;
+import net.dv8tion.jda.api.requests.GatewayIntent;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
+import javax.security.auth.login.LoginException;
 
 public class Main {
 
-    public static MainApp INSTANCE;
+    public static final Logger LOG = LoggerFactory.getLogger("genyo-bot");
 
-    public static void main(String[] args) {
+    public static String BOT_TOKEN;
+    public static JDA JDA;
+    public static Config CONFIG;
+    public static Guild GENYO_GUILD;
+
+    public static void main(String[] args) throws LoginException, InterruptedException {
+        LOG.info("Starting Genyo bot...");
+
         Dotenv dotenv = Dotenv.load();
-        String bot_token = dotenv.get("BOT_TOKEN");
+        BOT_TOKEN = dotenv.get("BOT_TOKEN");
+        CONFIG = new Config();
 
-        INSTANCE = new MainApp(bot_token);
-        INSTANCE.startBot();
+        try {
+            // JDA
+            JDA = JDABuilder.createDefault(BOT_TOKEN)
+                    .enableIntents(GatewayIntent.MESSAGE_CONTENT, GatewayIntent.GUILD_MEMBERS)
+                    .addEventListeners(new EventListener())
+                    .build();
+
+            JDA.awaitReady();
+
+            GENYO_GUILD = JDA.getGuildById(1526556880879751239L);
+
+            CommandsManager.registerCommands();
+        } catch (Exception e) {
+            LOG.error(e.getMessage());
+        }
     }
 
 }

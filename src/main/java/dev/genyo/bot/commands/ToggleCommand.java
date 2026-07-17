@@ -1,0 +1,14 @@
+package dev.genyo.bot.commands;
+
+import dev.genyo.bot.Main;
+import net.dv8tion.jda.api.events.interaction.command.SlashCommandInteractionEvent;
+
+public class ToggleCommand {
+
+    public static void runToggleCommand(SlashCommandInteractionEvent event) {
+        Main.CONFIG.toggle();
+
+        event.getHook().sendMessage("The bot has been turned **" + (Main.CONFIG.toggled ? "ON" : "OFF") + "**.").queue();
+    }
+
+}
