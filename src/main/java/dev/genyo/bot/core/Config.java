@@ -7,9 +7,7 @@ public class Config {
     private TextChannel CHANNEL;
     public volatile boolean toggled = true;
 
-    public Config() {
-
-    }
+    public Config() {}
 
     public TextChannel getChannel() {
         return CHANNEL;

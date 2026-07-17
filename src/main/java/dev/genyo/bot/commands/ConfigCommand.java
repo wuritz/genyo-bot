@@ -1,12 +1,14 @@
 package dev.genyo.bot.commands;
 
 import dev.genyo.bot.Main;
+import dev.genyo.bot.commands.helpers.BotCommand;
 import net.dv8tion.jda.api.entities.channel.concrete.TextChannel;
 import net.dv8tion.jda.api.events.interaction.command.SlashCommandInteractionEvent;
 
-public class ConfigCommand {
+public class ConfigCommand extends BotCommand {
 
-    public static void runConfigCommand(SlashCommandInteractionEvent event) {
+    @Override
+    public void run(SlashCommandInteractionEvent event) {
         if (event.getOption("broadcast_channel") == null) return;
 
         TextChannel textChannel = event.getOption("broadcast_channel").getAsChannel().asTextChannel();
@@ -26,5 +28,4 @@ public class ConfigCommand {
         event.getHook().sendMessage("Channel has been modified! The new channel is " + textChannel.getName()).queue();
         textChannel.sendMessage("asd").queue();
     }
-
 }

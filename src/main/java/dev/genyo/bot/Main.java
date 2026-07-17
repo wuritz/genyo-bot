@@ -1,6 +1,6 @@
 package dev.genyo.bot;
 
-import dev.genyo.bot.commands.CommandsManager;
+import dev.genyo.bot.commands.helpers.CommandsManager;
 import dev.genyo.bot.core.Config;
 import io.github.cdimascio.dotenv.Dotenv;
 import net.dv8tion.jda.api.JDA;
