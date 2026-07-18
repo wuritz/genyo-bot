@@ -18,7 +18,8 @@ public class ConfigCommand extends BotCommand {
             return;
         }
 
-        if (Main.CONFIG.getChannel().getId().equals(textChannel.getId())) {
+        if (Main.CONFIG.getChannel() != null &&
+                Main.CONFIG.getChannel().getId().equals(textChannel.getId())) {
             event.getHook().sendMessage("The provided text channel is already the selected channel!").queue();
             return;
         }
