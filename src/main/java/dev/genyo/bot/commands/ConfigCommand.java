@@ -15,7 +15,6 @@ public class ConfigCommand extends BotCommand {
         }
 
         TextChannel textChannel = event.getOption("broadcast_channel").getAsChannel().asTextChannel();
-
         if (textChannel == null) {
             event.getHook().sendMessage("Couldn't get the provided channel.").queue();
             return;
