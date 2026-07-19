@@ -38,14 +38,14 @@ public class PostnewCommand extends BotCommand {
                         ),
                         ActionRow.of(
                                 Button.of(
-                                        ButtonStyle.PRIMARY,
-                                        "asd",
-                                        "Helobelo"
-                                ),
-                                Button.of(
                                         ButtonStyle.LINK,
                                         Main.FETCHER.getLatestReleaseUrl(),
                                         "GitHub Release"
+                                ),
+                                Button.of(
+                                        ButtonStyle.LINK,
+                                        Main.FETCHER.getLatestJar(),
+                                        "Download the .jar file"
                                 )
                         )
                 ).withAccentColor(new Color(r.nextInt(255), r.nextInt(255), r.nextInt(255)))
