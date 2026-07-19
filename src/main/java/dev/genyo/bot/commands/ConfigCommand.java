@@ -9,7 +9,10 @@ public class ConfigCommand extends BotCommand {
 
     @Override
     public void run(SlashCommandInteractionEvent event) {
-        if (event.getOption("broadcast_channel") == null) return;
+        if (event.getOption("broadcast_channel") == null) {
+            event.getHook().sendMessage("No options specified.").queue();
+            return;
+        }
 
         TextChannel textChannel = event.getOption("broadcast_channel").getAsChannel().asTextChannel();
 
@@ -27,6 +30,5 @@ public class ConfigCommand extends BotCommand {
         Main.CONFIG.setChannel(textChannel);
 
         event.getHook().sendMessage("Channel has been modified! The new channel is " + textChannel.getName()).queue();
-        textChannel.sendMessage("asd").queue();
     }
 }
