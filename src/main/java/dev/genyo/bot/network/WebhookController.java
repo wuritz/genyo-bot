@@ -130,12 +130,12 @@ public class WebhookController {
         List<MessageTopLevelComponent> components = Arrays.asList(
                 Container.of(
                         TextDisplay.of("A new Genyo release has been posted!"),
-                        Separator.createDivider(Separator.Spacing.LARGE),
+                        Separator.createDivider(Separator.Spacing.SMALL),
                         Section.of(
                                 Thumbnail.fromFile(Utils.getResourceAsFileUpload("/genyo512.png")),
                                 TextDisplay.of(Main.FETCHER.getLatestBody())
                         ),
-                        Separator.createDivider(Separator.Spacing.LARGE),
+                        Separator.createDivider(Separator.Spacing.SMALL),
                         TextDisplay.of("## Links"),
                         Section.of(
                                 Button.of(
