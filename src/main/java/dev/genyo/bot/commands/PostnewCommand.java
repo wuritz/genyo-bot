@@ -2,6 +2,7 @@ package dev.genyo.bot.commands;
 
 import dev.genyo.bot.Main;
 import dev.genyo.bot.commands.helpers.BotCommand;
+import dev.genyo.bot.utils.Utils;
 import net.dv8tion.jda.api.EmbedBuilder;
 import net.dv8tion.jda.api.components.MessageTopLevelComponent;
 import net.dv8tion.jda.api.components.actionrow.ActionRow;
@@ -33,7 +34,7 @@ public class PostnewCommand extends BotCommand {
                         TextDisplay.of("A new Genyo release has been posted!"),
                         Separator.createDivider(Separator.Spacing.SMALL),
                         Section.of(
-                                Thumbnail.fromUrl("https://github.com/wuritz/genyo-addon/blob/master/src/main/resources/assets/genyo/genyo512.png?raw=true"),
+                                Thumbnail.fromUrl(Utils.genyo512_url),
                                 TextDisplay.of(latestBody)
                         ),
                         ActionRow.of(
@@ -51,8 +52,7 @@ public class PostnewCommand extends BotCommand {
                 ).withAccentColor(new Color(r.nextInt(255), r.nextInt(255), r.nextInt(255)))
         );
 
-        if (Main.CONFIG.getChannel() == null) event.getHook().sendMessage("Set up a channel first.").queue();
-        TextChannel channel = Main.CONFIG.getChannel();
+        TextChannel channel = Main.getChannel();
 
         channel.sendMessage("@everyone").queue();
         channel.sendMessageComponents(components)

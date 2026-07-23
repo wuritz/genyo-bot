@@ -1,5 +1,8 @@
 package dev.genyo.bot;
 
+import dev.genyo.bot.listeners.ButtonListener;
+import dev.genyo.bot.listeners.EventListener;
+import dev.genyo.bot.listeners.ModalListener;
 import io.github.cdimascio.dotenv.Dotenv;
 import net.dv8tion.jda.api.JDA;
 import net.dv8tion.jda.api.JDABuilder;
@@ -21,6 +24,8 @@ public class JDAConfig {
                 .enableIntents(GatewayIntent.MESSAGE_CONTENT, GatewayIntent.GUILD_MEMBERS)
                 .setActivity(Activity.playing("Genyo"))
                 .addEventListeners(new EventListener())
+                .addEventListeners(new ModalListener())
+                .addEventListeners(new ButtonListener())
                 .build();
 
         jda.awaitReady();

@@ -26,7 +26,7 @@ public class ConfigCommand extends BotCommand {
             return;
         }
 
-        Main.CONFIG.setChannel(textChannel);
+        Main.CONFIG.setChannel(textChannel.getIdLong());
 
         event.getHook().sendMessage("Channel has been modified! The new channel is " + textChannel.getName()).queue();
     }

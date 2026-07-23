@@ -1,5 +1,6 @@
 package dev.genyo.bot.core;
 
+import dev.genyo.bot.Main;
 import net.dv8tion.jda.api.entities.channel.concrete.TextChannel;
 
 public class Config {
@@ -13,19 +14,14 @@ public class Config {
         return CHANNEL;
     }
 
-    public void setChannel(TextChannel CHANNEL) {
-        this.CHANNEL = CHANNEL;
+    public void setChannel(long newId) {
+        this.CHANNEL = Main.JDA.getTextChannelById(newId);
     }
 
     public void toggle() {
         synchronized(this) {
             toggled = !toggled;
         }
-    }
-
-    public String sendStatusMessage() {
-        if (toggled) return "The bot is currently toggled **ON**.";
-        else return "The bot is currently toggled **OFF**.";
     }
 
 }

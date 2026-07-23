@@ -4,7 +4,17 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import dev.genyo.bot.Main;
 import dev.genyo.bot.commands.PostnewCommand;
+import dev.genyo.bot.utils.Utils;
 import io.github.cdimascio.dotenv.Dotenv;
+import net.dv8tion.jda.api.components.MessageTopLevelComponent;
+import net.dv8tion.jda.api.components.actionrow.ActionRow;
+import net.dv8tion.jda.api.components.buttons.Button;
+import net.dv8tion.jda.api.components.buttons.ButtonStyle;
+import net.dv8tion.jda.api.components.container.Container;
+import net.dv8tion.jda.api.components.section.Section;
+import net.dv8tion.jda.api.components.separator.Separator;
+import net.dv8tion.jda.api.components.textdisplay.TextDisplay;
+import net.dv8tion.jda.api.components.thumbnail.Thumbnail;
 import net.dv8tion.jda.api.entities.channel.concrete.TextChannel;
 import org.springframework.core.io.support.ResourcePropertySource;
 import org.springframework.http.HttpStatus;
@@ -13,8 +23,12 @@ import org.springframework.web.bind.annotation.*;
 
 import javax.crypto.Mac;
 import javax.crypto.spec.SecretKeySpec;
+import java.awt.*;
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
+import java.util.Arrays;
+import java.util.List;
+import java.util.Random;
 
 import static dev.genyo.bot.Main.LOG;
 
@@ -32,6 +46,8 @@ public class WebhookController {
             @RequestHeader("X-GitHub-Event") String eventType,
             @RequestHeader("X-GitHub-Delivery") String deliveryId
     ) {
+        if (!Main.CONFIG.toggled) return ResponseEntity.ok("The bot is turned off.");
+
         LOG.info("Received webhook: {} - {}", eventType, deliveryId);
 
         // verify the signature
@@ -90,21 +106,57 @@ public class WebhookController {
 
             JsonNode release = root.get("release");
 
-            // to verify if its the same as the latest
+            // to verify if it's the same as the latest
             String tag = release.get("tag_name").asText();
+            Main.LOG.info("Tag from webhook: " + tag + ", tag from fetcher: " + Main.FETCHER.getLatestReleaseTag());
 
-            TextChannel channel = Main.CONFIG.getChannel();
-            if (channel == null) {
-                LOG.error("Channel not found");
-                return;
-            }
-
-            // TODO: send actual message
-
-            LOG.info("Sent release notification to Discord");
+            sendWebhookMessage();
         } catch (Exception e) {
             LOG.error("Error processing webhook ", e);
         }
+    }
+
+    /**
+     * Sends the actual message - CV2
+     */
+    private void sendWebhookMessage() {
+        TextChannel channel = Main.getChannel();
+        if (channel == null) {
+            LOG.error("Channel not found");
+            return;
+        }
+
+        Random r = new Random();
+
+        List<MessageTopLevelComponent> components = Arrays.asList(
+                Container.of(
+                        TextDisplay.of("A new Genyo release has been posted!"),
+                        Separator.createDivider(Separator.Spacing.SMALL),
+                        Section.of(
+                                Thumbnail.fromUrl(Utils.genyo512_url),
+                                TextDisplay.of(Main.FETCHER.getLatestBody())
+                        ),
+                        ActionRow.of(
+                                Button.of(
+                                    ButtonStyle.LINK,
+                                    Main.FETCHER.getLatestReleaseUrl(),
+                                    "GitHub Release"
+                                ),
+                                Button.of(
+                                    ButtonStyle.LINK,
+                                    Main.FETCHER.getLatestJar(),
+                                    "Download the .jar file"
+                                )
+                        )
+                ).withAccentColor(new Color(r.nextInt(255), r.nextInt(255), r.nextInt(255)))
+        );
+
+        channel.sendMessage("@everyone").queue();
+        channel.sendMessageComponents(components)
+                .useComponentsV2()
+                .queue();
+
+        LOG.info("Sent release notification to Discord");
     }
 
 

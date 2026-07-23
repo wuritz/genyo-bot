@@ -52,6 +52,19 @@ public class GitHubFetcher {
         }
     }
 
+    public String getLatestReleaseTag() {
+        if (github == null) return "";
+
+        try {
+            GHRelease latest = repo.getLatestRelease();
+
+            return latest.getTagName();
+        } catch (Exception e) {
+            Main.LOG.error(e.getMessage());
+            return "";
+        }
+    }
+
     public String getLatestReleaseUrl() {
         if (github == null) return "";
 

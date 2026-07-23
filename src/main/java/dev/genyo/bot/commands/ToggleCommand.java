@@ -11,6 +11,5 @@ public class ToggleCommand extends BotCommand {
         Main.CONFIG.toggle();
 
         event.getHook().sendMessage("The bot has been turned **" + (Main.CONFIG.toggled ? "ON" : "OFF") + "**.").queue();
-
     }
 }
