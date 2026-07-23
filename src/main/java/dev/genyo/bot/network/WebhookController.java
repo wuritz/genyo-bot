@@ -15,6 +15,7 @@ import net.dv8tion.jda.api.components.separator.Separator;
 import net.dv8tion.jda.api.components.textdisplay.TextDisplay;
 import net.dv8tion.jda.api.components.thumbnail.Thumbnail;
 import net.dv8tion.jda.api.entities.channel.concrete.TextChannel;
+import net.dv8tion.jda.api.utils.TimeFormat;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -129,27 +130,35 @@ public class WebhookController {
         List<MessageTopLevelComponent> components = Arrays.asList(
                 Container.of(
                         TextDisplay.of("A new Genyo release has been posted!"),
-                        Separator.createDivider(Separator.Spacing.SMALL),
+                        Separator.createDivider(Separator.Spacing.LARGE),
                         Section.of(
-                                Thumbnail.fromUrl(Utils.genyo512_url),
+                                Thumbnail.fromFile(Utils.getResourceAsFileUpload("/genyo512.png")),
                                 TextDisplay.of(Main.FETCHER.getLatestBody())
                         ),
-                        ActionRow.of(
+                        Separator.createDivider(Separator.Spacing.LARGE),
+                        TextDisplay.of("## Links"),
+                        Section.of(
                                 Button.of(
-                                    ButtonStyle.LINK,
-                                    Main.FETCHER.getLatestReleaseUrl(),
-                                    "GitHub Release"
+                                        ButtonStyle.LINK,
+                                        Main.FETCHER.getLatestReleaseUrl(),
+                                        "GitHub Release"
                                 ),
+                                TextDisplay.of("Check out the release on GitHub:")
+                        ),
+                        Section.of(
                                 Button.of(
-                                    ButtonStyle.LINK,
-                                    Main.FETCHER.getLatestJar(),
-                                    "Download the .jar file"
-                                )
-                        )
+                                        ButtonStyle.LINK,
+                                        Main.FETCHER.getLatestJar(),
+                                        "Download"
+                                ),
+                                TextDisplay.of("Download the .jar file directly:")
+                        ),
+                        Separator.createDivider(Separator.Spacing.SMALL),
+                        TextDisplay.of("-# Released on " + TimeFormat.DATE_LONG.now())
                 ).withAccentColor(new Color(r.nextInt(255), r.nextInt(255), r.nextInt(255)))
         );
 
-        channel.sendMessage("@everyone").queue();
+        channel.sendMessage("@here").queue();
         channel.sendMessageComponents(components)
                 .useComponentsV2()
                 .queue();

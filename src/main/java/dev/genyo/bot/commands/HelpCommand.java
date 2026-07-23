@@ -18,7 +18,7 @@ public class HelpCommand extends BotCommand {
         Container container = Container.of(
                 MediaGallery.of(MediaGalleryItem.fromFile(Utils.getResourceAsFileUpload("/genyobot.png"))),
                 Section.of(
-                    Thumbnail.fromUrl(Utils.genyo512_url),
+                    Thumbnail.fromFile(Utils.getResourceAsFileUpload("/genyo512.png")),
                     TextDisplay.of("# Genyo Bot"),
                     TextDisplay.of("Here you can find everything you've ever wanted to know ever.")
                 ),

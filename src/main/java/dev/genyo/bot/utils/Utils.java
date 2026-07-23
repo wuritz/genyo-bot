@@ -8,8 +8,11 @@ import java.io.InputStream;
 
 public class Utils {
 
-    public static final String genyo512_url = "https://github.com/wuritz/genyo-addon/blob/master/src/main/resources/assets/genyo/genyo512.png?raw=true";
-
+    /**
+     * Copied from <a href="https://github.com/discord-jda/JDA/blob/master/src/examples/java/ComponentsV2Example.java#L259">one of the examples</a>
+     * @param path
+     * @return
+     */
     @Nonnull
     public static FileUpload getResourceAsFileUpload(@Nonnull String path) {
         int lastSeparatorIndex = path.lastIndexOf('/');

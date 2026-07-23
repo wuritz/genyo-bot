@@ -2,11 +2,14 @@ package dev.genyo.bot.commands;
 
 import dev.genyo.bot.Main;
 import dev.genyo.bot.commands.helpers.BotCommand;
+import dev.genyo.bot.utils.Utils;
 import net.dv8tion.jda.api.components.MessageTopLevelComponent;
 import net.dv8tion.jda.api.components.buttons.Button;
 import net.dv8tion.jda.api.components.buttons.ButtonStyle;
 import net.dv8tion.jda.api.components.container.Container;
 import net.dv8tion.jda.api.components.container.ContainerChildComponent;
+import net.dv8tion.jda.api.components.mediagallery.MediaGallery;
+import net.dv8tion.jda.api.components.mediagallery.MediaGalleryItem;
 import net.dv8tion.jda.api.components.section.Section;
 import net.dv8tion.jda.api.components.separator.Separator;
 import net.dv8tion.jda.api.components.textdisplay.TextDisplay;
@@ -30,13 +33,14 @@ public class StatusCommand extends BotCommand {
     }
 
     public List<MessageTopLevelComponent> assembleEmbed() {
-        return Arrays.asList(
+        return List.of(
                 Container.of(
+                        MediaGallery.of(MediaGalleryItem.fromFile(Utils.getResourceAsFileUpload("/botstatus.png"))),
                         TextDisplay.of("# Status"),
                         Separator.createDivider(Separator.Spacing.SMALL),
                         Section.of(
                                 Button.of(
-                                        ButtonStyle.PRIMARY,
+                                        Main.CONFIG.toggled ? ButtonStyle.SUCCESS : ButtonStyle.DANGER,
                                         "toggle",
                                         "Toggle"
                                 ),
@@ -44,7 +48,7 @@ public class StatusCommand extends BotCommand {
                         ),
                         Section.of(
                                 Button.of(
-                                        ButtonStyle.SECONDARY,
+                                        ButtonStyle.PRIMARY,
                                         "switch-ch",
                                         "Switch channel"
                                 ),
@@ -52,7 +56,7 @@ public class StatusCommand extends BotCommand {
                         ),
                         Separator.createDivider(Separator.Spacing.SMALL),
                         TextDisplay.of("-# Bot status as of: " + TimeFormat.DATE_LONG.now())
-                ).withAccentColor(0xFFFFFF)
+                ).withAccentColor(Main.CONFIG.toggled ? 0x2aeb37 : 0xe32020)
         );
     }
 
