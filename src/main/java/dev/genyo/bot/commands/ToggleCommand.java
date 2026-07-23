@@ -9,7 +9,8 @@ public class ToggleCommand extends BotCommand {
     @Override
     public void run(SlashCommandInteractionEvent event) {
         Main.CONFIG.toggle();
-
-        event.getHook().sendMessage("The bot has been turned **" + (Main.CONFIG.toggled ? "ON" : "OFF") + "**.").queue();
+        event.reply("The bot has been turned **" + (Main.CONFIG.toggled ? "ON" : "OFF") + "**.")
+            .setEphemeral(true)
+            .queue();
     }
 }

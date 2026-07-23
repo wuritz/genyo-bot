@@ -2,7 +2,6 @@ package dev.genyo.bot.listeners;
 
 import dev.genyo.bot.Main;
 import dev.genyo.bot.commands.StatusCommand;
-import net.dv8tion.jda.api.EmbedBuilder;
 import net.dv8tion.jda.api.components.label.Label;
 import net.dv8tion.jda.api.components.selections.EntitySelectMenu;
 import net.dv8tion.jda.api.entities.channel.ChannelType;

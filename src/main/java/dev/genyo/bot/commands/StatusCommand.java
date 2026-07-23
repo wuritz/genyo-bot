@@ -23,16 +23,16 @@ public class StatusCommand extends BotCommand {
 
     @Override
     public void run(SlashCommandInteractionEvent event) {
-        event.getHook()
-                .sendMessageComponents(assembleEmbed())
-                .useComponentsV2()
-                .queue();
+        event.replyComponents(assembleEmbed())
+            .useComponentsV2()
+            .setEphemeral(true)
+            .queue();
     }
 
     public List<MessageTopLevelComponent> assembleEmbed() {
         return Arrays.asList(
                 Container.of(
-                        TextDisplay.of("# Genyo Bot Status"),
+                        TextDisplay.of("# Status"),
                         Separator.createDivider(Separator.Spacing.SMALL),
                         Section.of(
                                 Button.of(
@@ -57,8 +57,8 @@ public class StatusCommand extends BotCommand {
     }
 
     private String getToggleMsg() {
-        if (Main.CONFIG.toggled) return "The bot is currently turned **ON** and receiving webhooks from GitHub.";
-        else return  "The bot is currently turned **OFF**, not receiving webhooks.";
+        if (Main.CONFIG.toggled) return "The bot is currently turned **ON** and is receiving webhooks from GitHub.";
+        else return  "The bot is currently turned **OFF**, not receiving any webhooks.";
     }
 
     private String getChannelMsg() {

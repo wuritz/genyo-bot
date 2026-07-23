@@ -1,23 +1,17 @@
 package dev.genyo.bot;
 
-import dev.genyo.bot.commands.helpers.CommandsManager;
+import dev.genyo.bot.commands.helpers.CommandsRegister;
 import dev.genyo.bot.core.Config;
 import dev.genyo.bot.network.GitHubFetcher;
-import io.github.cdimascio.dotenv.Dotenv;
 import jakarta.annotation.PostConstruct;
 import net.dv8tion.jda.api.JDA;
-import net.dv8tion.jda.api.JDABuilder;
-import net.dv8tion.jda.api.entities.Activity;
 import net.dv8tion.jda.api.entities.Guild;
 import net.dv8tion.jda.api.entities.channel.concrete.TextChannel;
-import net.dv8tion.jda.api.requests.GatewayIntent;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
-
-import javax.security.auth.login.LoginException;
 
 @SpringBootApplication
 public class Main {
@@ -43,7 +37,7 @@ public class Main {
         JDA = this.jda;
         GENYO_GUILD = JDA.getGuildById(1526556880879751239L);
 
-        CommandsManager.registerCommands();
+        CommandsRegister.registerCommands();
     }
 
     public static void main(String[] args) {
