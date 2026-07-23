@@ -16,7 +16,7 @@ The webhooks are received and processed using **Spring Boot**.
 ## Preview
 <img src="assets/botpreview.png" alt="preview">
 
-### Why
+## Why
 Bored
 
 ### License
