@@ -2,7 +2,7 @@
 <project version="4">
   <component name="ProjectModuleManager">
     <modules>
-      <module fileurl="file://$PROJECT_DIR$/.idea/genyo-bot.iml" filepath="$PROJECT_DIR$/.idea/genyo-bot.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/genyo-bot.iml" filepath="$PROJECT_DIR$/.idea/modules/genyo-bot.iml" group="genyo-bot" />
     </modules>
   </component>
 </project>
