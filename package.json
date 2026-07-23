@@ -1,7 +1,7 @@
 {
   "name": "genyo-bot",
   "version": "1.0.0",
-  "description": "A Discord bot for Genyo Addon and it's server, an addon for Meteor Client.",
+  "description": "A Discord bot for Genyo Addon and its server, an addon for Meteor Client.",
   "license": "GPL-3.0",
   "author": "wuritz",
   "type": "commonjs",
