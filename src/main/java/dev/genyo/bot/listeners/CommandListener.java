@@ -1,7 +1,7 @@
 package dev.genyo.bot.listeners;
 
 import dev.genyo.bot.commands.HelpCommand;
-import dev.genyo.bot.commands.StatusCommand;
+import dev.genyo.bot.commands.status.StatusCommand;
 import dev.genyo.bot.commands.ToggleCommand;
 import net.dv8tion.jda.api.events.interaction.command.SlashCommandInteractionEvent;
 import net.dv8tion.jda.api.hooks.ListenerAdapter;

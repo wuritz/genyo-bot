@@ -1,7 +1,7 @@
-package dev.genyo.bot.listeners;
+package dev.genyo.bot.commands.status;
 
 import dev.genyo.bot.Main;
-import dev.genyo.bot.commands.StatusCommand;
+import dev.genyo.bot.utils.Utils;
 import net.dv8tion.jda.api.components.label.Label;
 import net.dv8tion.jda.api.components.selections.EntitySelectMenu;
 import net.dv8tion.jda.api.entities.channel.ChannelType;
@@ -10,10 +10,7 @@ import net.dv8tion.jda.api.hooks.ListenerAdapter;
 import net.dv8tion.jda.api.modals.Modal;
 import org.jetbrains.annotations.NotNull;
 
-import java.awt.*;
-import java.util.concurrent.TimeUnit;
-
-public class ButtonListener extends ListenerAdapter {
+public class StatusButtonListener extends ListenerAdapter {
 
     @Override
     public void onButtonInteraction(@NotNull ButtonInteractionEvent event) {
@@ -22,9 +19,11 @@ public class ButtonListener extends ListenerAdapter {
                 Main.CONFIG.toggle();
                 event.editComponents(new StatusCommand().assembleEmbed()).useComponentsV2().queue();
 
-                event.getHook().sendMessage("Toggled the bot **" + (Main.CONFIG.toggled ? "ON": "OFF") + "**.")
-                        .setEphemeral(true)
-                        .queue(msg -> msg.delete().queueAfter(5, TimeUnit.SECONDS));
+                Utils.sendDeletingMsg(
+                        "Toggled the bot **" + (Main.CONFIG.toggled ? "ON" : "OFF") + "**.",
+                        event.getHook(),
+                        true);
+
                 break;
             case "switch-ch":
                 channelSwitcherModal(event);
