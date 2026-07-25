@@ -1,5 +1,6 @@
 package dev.genyo.bot.commands.helpers;
 
+import dev.genyo.bot.Main;
 import dev.genyo.bot.commands.HelpCommand;
 import dev.genyo.bot.commands.status.StatusCommand;
 import dev.genyo.bot.commands.ToggleCommand;
@@ -10,6 +11,9 @@ public class CommandListener extends ListenerAdapter {
 
     @Override
     public void onSlashCommandInteraction(SlashCommandInteractionEvent event) {
+        if (event.getMember() != null)
+            Main.LOG.info("[CommandListener] /{} was ran by: {}", event.getName(), event.getMember().getEffectiveName());
+
         switch (event.getName()) {
             case "help" -> new HelpCommand().run(event);
             case "status" -> new StatusCommand().run(event);
