@@ -6,6 +6,9 @@ Automatically sends a message whenever there's a new Genyo version available. <b
 This is achieved via *webhooks* sent from GitHub, triggered when there's a new release posted. <br />
 The webhooks are received and processed using **Spring Boot**.
 
+## Currently private
+As for now, the bot can only be used in the main Genyo Discord server, but I'll make it public whenever I make time to develop it further.
+
 ## Commands
 | Command   | Description                                                     |
 |-----------|-----------------------------------------------------------------|
