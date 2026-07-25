@@ -1,7 +1,7 @@
 package dev.genyo.bot;
 
 import dev.genyo.bot.commands.status.StatusButtonListener;
-import dev.genyo.bot.listeners.CommandListener;
+import dev.genyo.bot.commands.helpers.CommandListener;
 import dev.genyo.bot.commands.status.StatusModalListener;
 import io.github.cdimascio.dotenv.Dotenv;
 import net.dv8tion.jda.api.JDA;

@@ -1,4 +1,4 @@
-package dev.genyo.bot.listeners;
+package dev.genyo.bot.commands.helpers;
 
 import dev.genyo.bot.commands.HelpCommand;
 import dev.genyo.bot.commands.status.StatusCommand;
